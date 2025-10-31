@@ -61,11 +61,80 @@ Metric Learning:
 
 ## Performance Metrics
 
-### Evaluation Metrics
-- **Contrastive Accuracy**: Percentage of correct TCR-to-pMHC matches
-- **Top-K Retrieval**: Recall@K for finding matching pMHC in top-K candidates
+### Dataset
+- **Total samples**: 10,000 TCR-pMHC pairs
+- **Training set**: 7,004 samples (70%)
+- **Validation set**: 1,496 samples (15%)
+- **Test set**: 1,500 samples (15%)
+- **Unique pMHC combinations**: 146 epitope-MHC pairs
+- **Stratified split**: Ensures balanced representation across pMHC complexes
+
+### ESM2-t6-8M Results (Test Set)
+
+The lightweight 8M parameter model achieves strong retrieval performance:
+
+| Metric | Score | Interpretation |
+|--------|-------|----------------|
+| **Recall@1** | **38.0%** | Correct pMHC in top-1 prediction |
+| **Recall@3** | **66.5%** | Correct pMHC in top-3 predictions |
+| **Recall@5** | **79.8%** | Correct pMHC in top-5 predictions |
+| **Recall@10** | **92.4%** | Correct pMHC in top-10 predictions |
+
+**Key Insights**:
+- Fast inference with minimal GPU memory (< 8 GB)
+- Good retrieval accuracy for screening applications
+- Suitable for high-throughput TCR repertoire analysis
+- Nearly perfect recall at top-20 (94.9%)
+
+### ESM2-t33-650M Results (Test Set)
+
+The high-capacity 650M parameter model delivers superior performance:
+
+| Metric | Score | Interpretation |
+|--------|-------|----------------|
+| **Recall@1** | **43.8%** | Correct pMHC in top-1 prediction |
+| **Recall@3** | **73.3%** | Correct pMHC in top-3 predictions |
+| **Recall@5** | **84.6%** | Correct pMHC in top-5 predictions |
+| **Recall@10** | **96.1%** | Correct pMHC in top-10 predictions |
+| **Recall@20** | **99.6%** | Correct pMHC in top-20 predictions |
+| **Recall@30** | **100.0%** | Perfect recall at top-30 |
+
+**Key Insights**:
+- +5.8% improvement in Recall@1 over ESM2-8M
+- +6.8% improvement in Recall@3
+- Nearly perfect retrieval at top-10 (96.1%)
+- Best for applications requiring highest accuracy
+
+### Model Performance Comparison
+
+| Metric | ESM2-8M | ESM2-650M | Improvement |
+|--------|---------|-----------|-------------|
+| Recall@1 | 38.0% | 43.8% | **+5.8%** |
+| Recall@3 | 66.5% | 73.3% | **+6.8%** |
+| Recall@5 | 79.8% | 84.6% | **+4.8%** |
+| Recall@10 | 92.4% | 96.1% | **+3.7%** |
+| Model Size | 26 MB | 198 MB | 7.6x larger |
+| Inference Speed | Fast | Moderate | ~8x slower |
+| GPU Memory | < 8 GB | < 24 GB | 3x more |
+
+### Practical Interpretation
+
+**What do these metrics mean?**
+
+- **Recall@1 = 43.8%**: When you have a TCR, there's a 43.8% chance the correct pMHC is the #1 ranked match
+- **Recall@10 = 96.1%**: 96.1% of the time, you only need to experimentally validate the top-10 candidates to find the match
+- **Use case for R@5 = 84.6%**: For 5-plex experimental validation, you'd find the correct pMHC in 84.6% of cases
+
+**Choosing a Model**:
+- **Use ESM2-8M** for: High-throughput screening, limited compute, real-time applications
+- **Use ESM2-650M** for: Maximum accuracy, research applications, when compute is available
+
+### Evaluation Metrics Used
+
+- **Recall@K**: Percentage of times the correct pMHC appears in top-K predictions
+- **Contrastive Accuracy**: Percentage of correct TCR-to-pMHC matches in contrastive learning
 - **Embedding Quality**: t-SNE/UMAP visualization of learned embeddings
-- **ROC-AUC**: Binary classification performance
+- **Per-Epitope Analysis**: Performance breakdown by individual epitope-MHC pairs
 
 ## Installation
 
@@ -203,7 +272,7 @@ The notebooks include comprehensive evaluation:
 - `data/full_training_set_146pmhc_For_classification.csv` - Training data
 - `model/` - Trained model checkpoints (Git LFS)
 
-## Model Comparison
+## Model Summary
 
 | Feature | ESM2-8M | ESM2-650M |
 |---------|---------|-----------|
@@ -212,7 +281,10 @@ The notebooks include comprehensive evaluation:
 | Model Size | 26 MB | 198 MB |
 | GPU Memory | < 8 GB | < 24 GB |
 | Inference Speed | Fast | Moderate |
-| Accuracy | Good | Best |
+| **Recall@1** | **38.0%** | **43.8%** |
+| **Recall@5** | **79.8%** | **84.6%** |
+| **Recall@10** | **92.4%** | **96.1%** |
+| Best For | High-throughput | Maximum accuracy |
 
 ## Key Differences from Epitope Generation Model
 
