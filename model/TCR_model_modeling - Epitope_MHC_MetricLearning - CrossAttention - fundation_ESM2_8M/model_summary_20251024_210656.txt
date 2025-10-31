@@ -1,0 +1,46 @@
+============================================================
+TCR PATHOLOGY CLASSIFIER - MODEL SUMMARY
+============================================================
+
+Training Date: 2025-10-24 21:07:02
+
+MODEL CONFIGURATION:
+  - Target: Pathology Classification
+  - Number of Classes: 34
+  - Classes: ALYGFVPVL_HLA-A*02:01, AMERNAGSGIIISDT_DQB1*06:02, CINGVCWTV_HLA-A*02:01, DATYQRTRALVR_HLA-A*68:01, ELAGIGILTV_HLA-A*02:01, EPLPQGQLTAY_HLA-B*35:01, FLCMKALLL_HLA-A*02:01, FLYNLLTRV_HLA-A*02:01, FTSDYYQLY_HLA-A:01, GILGFVFTL_HLA-A*02:01, GLCTLVAML_HLA-A*02:01, HWFVTQRNFYEPQII_HLA-DRB1*04:05, IVTDFSVIK_HLA-A*11:01, KLWAQCVQL_HLA-A*02:01, KMVAVFYTT_HLA-A*02:01, KSKRTPMGF_HLA-B*57:01, KSVNITFEL_HLA-A*02:01, LLSIIFFPA_HLA-A*02:01, LLWNGPMAV_HLA-A*02:01, MMPFSIVYI_HLA-A*02:01, NLNCCSVPV_HLA-A*02:01, NLVPMVATV_HLA-A*02:01, PKYVKQNTLKLAT_HLA-DRB1:01, QYIKWPWYI_HLA-A*24:02, RAKFKQLL_HLA-B*08:01, RLGPYLEFL_HLA-A*02:01, RLPGVLPRA_HLA-A*02:01, RPRGEVRFL_HLA-B*07:02, RVAGDSGFAAY_HLA-B*15:01, RYPLTFGWCF_HLA-A*24:02, SPRWYFYYL_HLA-B*07:02, TFEYVSQPFLMDLE_HLA-DPB1*04:01, TTDPSFLGRY_HLA-A:01, YADVFHLYL_HLA-A*02:01
+  - Hidden Dimension: 512
+  - Dropout Rate: 0.2
+  - ESM2 Model: facebook/esm2_t33_650M_UR50D (frozen)
+
+TRAINING DETAILS:
+  - Best Epoch: 2
+  - Best Validation Loss: 3.3432
+  - Best Validation F1: 0.0889
+  - ESM2 Learning Rate: 1e-05
+  - Classifier Learning Rate: 1e-03
+  - Weight Decay: 0.0001
+  - Batch Size: 8
+  - Early Stopping Patience: 15
+
+DATASET SPLITS:
+  - Train: 70 samples
+  - Validation: 15 samples
+  - Test: 15 samples
+
+GENE VOCABULARIES:
+  - TRAV: 38 genes
+  - TRBV: 39 genes
+  - TRAJ: 34 genes
+  - TRBJ: 14 genes
+
+FINAL TRAINING METRICS:
+  - Train Loss: 3.0987
+  - Train Accuracy: 0.4429
+  - Train F1 (Macro): 0.3133
+
+FINAL VALIDATION METRICS:
+  - Val Loss: 3.3432
+  - Val Accuracy: 0.3333
+  - Val F1 (Macro): 0.0889
+
+============================================================
